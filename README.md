@@ -73,34 +73,35 @@ python build.py
 | OSS/COS 静态托管 | 上传 output/ → 开静态网站功能 → 绑定域名 |
 | Cloudflare Pages/Vercel | 推送 site/ 到 Git 仓库，构建命令留空，output 目录设为发布目录 |
 
-## 四A、GitHub Pages 部署（推荐，已配好 CI）
+## 四A、GitHub Pages 部署（⚠️ 重要：实际线上源是 gh-pages 分支）
 
-仓库已包含 `.github/workflows/deploy.yml`：每次 push 到 `main`，CI 自动执行
-`python site/build.py` 并把 `site/output/` 发布到 GitHub Pages。**本地无需安装
-Python，也不用上传 output/ 目录（CI 会生成）。**
+> **实测纠正（2026-11-28）**：线上 `https://haishen.cn/` 由 GitHub Pages 以
+> **legacy 模式从 `gh-pages` 分支**直接提供静态文件（仓库并没有 Actions workflow）。
+> 之前误以为配的是 GitHub Actions 从 `main` 构建——那是错的。`main` 与 `gh-pages`
+> 是两套独立演化的站点，`gh-pages` 上有百度统计、OG 标签、移动端菜单、价格行情/
+> 买海参栏目和 141+ 篇文章，这些 `main` 都没有。**只推 `main` 不会更新线上站点。**
 
-首次启用只需三步：
+**结论：任何要上线的改动，最终必须落到 `gh-pages` 分支。**
 
-1. 仓库页 → **Settings → Pages**；
-2. **Build and deployment → Source** 选择 **GitHub Actions**（不是 Deploy from a branch）；
-3. 完成。之后每次 push 到 main，Actions 会自动构建并发布，地址为：
-   `https://<用户名>.github.io/<仓库名>/`
+- 线上部署源：`gh-pages` 分支（Settings → Pages → Deploy from a branch → gh-pages / root）
+- 自定义域名：`haishen.cn`（根目录 `CNAME`）
+- `main` 分支：内容源站（build.py / publish.py / content/ 生成器），**不直接上线**
 
-日常更新流程（加文章只需两步）：
+日常更新流程（加文章）：
 
 ```bash
-# 1. 在 content/ 新增或修改 .md 文件
-# 2. 提交推送（CI 自动构建发布）
-git add content/ && git commit -m "新增文章" && git push
+# 方案一（推荐，保留线上全部现有内容）：在 gh-pages 分支增量加文章页 + 导航 + sitemap
+#   参考 /tmp/patch_ghpages.py 的做法：以线上文章页为模板重生成，保留百度统计/OG/移动端菜单
+# 方案二：本地 publish.py 生成后，把文章页 + 导航 + sitemap 的改动同步到 gh-pages 分支再推送
 ```
 
 注意事项：
 
-- `build.py` 已改为**相对路径**输出，子路径部署（`/仓库名/`）下样式和链接均正常；
-- `sitemap.xml` 使用 `SITE["url"]` 绝对地址，绑自定义域名时记得同步修改；
-- 绑定自定义域名（如 haishen.cn）：在 Settings → Pages → Custom domain 填入，
-  并在 DNS 添加 CNAME 记录指向 `<用户名>.github.io`（域名托管在国内服务商时
-  解析生效快，但 GitHub Pages 服务器在境外，国内访问速度一般）。
+- **不要用 `main` 覆盖 `gh-pages`**，会丢失线上大量独有内容；
+- `git push` 到 GitHub 偶发 502，可改用 GitHub REST API 的 Git Data 方式
+  （create blob → create tree → create commit → update ref），见 `/tmp/api_push_curl.sh`；
+- 更新后务必用 GitHub API 读取 `gh-pages` 上的 `index.html` / `yangzhi.html` 验证导航与栏目页；
+- `sitemap.xml`、`llms.txt`、`ai.txt` 需同步更新，方便搜索引擎与 AI 抓取。
 
 ## 五、上线前必做清单
 
@@ -130,16 +131,28 @@ git add content/ && git commit -m "新增文章" && git push
 
 站点已新增「海参养殖」栏目（`yangzhi.html`），并配置定时任务每天 07:05 更新一篇养殖主题文章。
 
-**发布流程（两步）**：
+**发布流程（关键：线上源是 gh-pages 分支，见第四节说明）**：
 
 ```bash
 # 1. 在 content/ 新建文章 md，category 填 yangzhi，正文末尾加「## 常见问题」小节（3 个问答）
-# 2. 运行发布脚本：自动发布文章页 + 生成 FAQPage Schema + 同步全站导航/首页/栏目页/sitemap/llms.txt/ai.txt
+# 2. 运行发布脚本：生成文章页 + FAQPage Schema + 同步 main 分支的导航/首页/sitemap/llms.txt/ai.txt
 python3 publish.py content/你的文章-slug.md
 
-# 3. 提交推送（GitHub Pages 自动部署）
-git add -A && git commit -m "新增海参养殖文章：标题" && git push
+# 3. ⚠️ 必须把改动同步到 gh-pages 分支才会上线（推 main 不会上线）：
+#    以线上文章页为模板重生成文章页，全站导航加该项（若还没有），更新 yangzhi.html 栏目页 + sitemap，
+#    然后推送到 gh-pages 分支（可用 /tmp/api_push_curl.sh 的 Git Data 方式绕过 git push 502）
 ```
+
+**已上线状态（2026-12-01）**：`gh-pages` 分支已完成全站导航加「海参养殖」、
+新建 `yangzhi.html` 栏目页（9 篇文章），已移植 `yangzhi-zhouqi.html`、`beican-nanyang.html`、
+`haishen-yumiao.html`、`yangzhi-shuizhi.html`、`yangzhi-binghai-fangzhi.html` 五篇养殖文章，并同步 sitemap / 首页卡片，线上已生效（最新 commit 2b78da6；此前 93ffd39）。
+
+**每日文章记录**：
+- 2026-11-27 `yangzhi-zhouqi` 海参养殖周期时间线
+- 2026-11-28 `beican-nanyang` 北参南养是怎么回事
+- 2026-11-29 `haishen-yumiao` 海参育苗：从受精卵到参苗
+- 2026-11-30 `yangzhi-shuizhi` 海参养殖水质指标：水温、盐度、溶氧与pH一表看懂
+- 2026-12-01 `yangzhi-binghai-fangzhi` 海参养殖常见病害防治：化皮、肿嘴、吐肠识别与防治
 
 **写作口径**：食品科普，不宣传功效；关键数据标注来源与日期；事实/分析/建议分开表述；参考 `content/yangzhi-zhouqi.md` 的格式。
 
