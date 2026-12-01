@@ -143,9 +143,10 @@ python3 publish.py content/你的文章-slug.md
 #    然后推送到 gh-pages 分支（可用 /tmp/api_push_curl.sh 的 Git Data 方式绕过 git push 502）
 ```
 
-**已上线状态（2026-12-01）**：`gh-pages` 分支已完成全站导航加「海参养殖」、
-新建 `yangzhi.html` 栏目页（9 篇文章），已移植 `yangzhi-zhouqi.html`、`beican-nanyang.html`、
-`haishen-yumiao.html`、`yangzhi-shuizhi.html`、`yangzhi-binghai-fangzhi.html` 五篇养殖文章，并同步 sitemap / 首页卡片，线上已生效（最新 commit 2b78da6；此前 93ffd39）。
+**已上线状态（2026-12-02）**：`gh-pages` 分支已完成全站导航加「海参养殖」、
+新建 `yangzhi.html` 栏目页（10 篇文章），已移植 `yangzhi-zhouqi.html`、`beican-nanyang.html`、
+`haishen-yumiao.html`、`yangzhi-shuizhi.html`、`yangzhi-binghai-fangzhi.html`、
+`yangzhi-siliao-touwei.html` 六篇养殖文章，并同步 sitemap / 首页卡片，线上已生效（此前 12-01 commit 2b78da6）。
 
 **每日文章记录**：
 - 2026-11-27 `yangzhi-zhouqi` 海参养殖周期时间线
@@ -153,6 +154,7 @@ python3 publish.py content/你的文章-slug.md
 - 2026-11-29 `haishen-yumiao` 海参育苗：从受精卵到参苗
 - 2026-11-30 `yangzhi-shuizhi` 海参养殖水质指标：水温、盐度、溶氧与pH一表看懂
 - 2026-12-01 `yangzhi-binghai-fangzhi` 海参养殖常见病害防治：化皮、肿嘴、吐肠识别与防治
+- 2026-12-02 `yangzhi-siliao-touwei` 海参养殖饲料与投喂：饵料配方、投喂量与停喂水温一表看懂
 
 **写作口径**：食品科普，不宣传功效；关键数据标注来源与日期；事实/分析/建议分开表述；参考 `content/yangzhi-zhouqi.md` 的格式。
 
