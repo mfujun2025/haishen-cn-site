@@ -143,10 +143,10 @@ python3 publish.py content/你的文章-slug.md
 #    然后推送到 gh-pages 分支（可用 /tmp/api_push_curl.sh 的 Git Data 方式绕过 git push 502）
 ```
 
-**已上线状态（2026-12-03）**：`gh-pages` 分支已完成全站导航加「海参养殖」、
-新建 `yangzhi.html` 栏目页（11 篇文章），已移植 `yangzhi-zhouqi.html`、`beican-nanyang.html`、
+**已上线状态（2026-12-04）**：`gh-pages` 分支已完成全站导航加「海参养殖」、
+新建 `yangzhi.html` 栏目页（12 篇文章），已移植 `yangzhi-zhouqi.html`、`beican-nanyang.html`、
 `haishen-yumiao.html`、`yangzhi-shuizhi.html`、`yangzhi-binghai-fangzhi.html`、
-`yangzhi-siliao-touwei.html`、`yangzhi-midu.html` 七篇养殖文章，并同步 sitemap / 首页卡片，线上已生效。
+`yangzhi-siliao-touwei.html`、`yangzhi-midu.html`、`yangzhi-dihai-fangzhi.html` 八篇养殖文章，并同步 sitemap / 首页卡片，线上已生效。
 
 **每日文章记录**：
 - 2026-11-27 `yangzhi-zhouqi` 海参养殖周期时间线
@@ -156,6 +156,7 @@ python3 publish.py content/你的文章-slug.md
 - 2026-12-01 `yangzhi-binghai-fangzhi` 海参养殖常见病害防治：化皮、肿嘴、吐肠识别与防治
 - 2026-12-02 `yangzhi-siliao-touwei` 海参养殖饲料与投喂：饵料配方、投喂量与停喂水温一表看懂
 - 2026-12-03 `yangzhi-midu` 海参养殖密度多少合适？池塘、底播、吊笼放养标准一表看懂
+- 2026-12-04 `yangzhi-dihai-fangzhi` 海参养殖敌害生物有哪些？海星、蟹类、鱼虾与浒苔防除一表看懂
 
 **写作口径**：食品科普，不宣传功效；关键数据标注来源与日期；事实/分析/建议分开表述；参考 `content/yangzhi-zhouqi.md` 的格式。
 
