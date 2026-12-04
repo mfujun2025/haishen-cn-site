@@ -157,6 +157,7 @@ python3 publish.py content/你的文章-slug.md
 - 2026-12-02 `yangzhi-siliao-touwei` 海参养殖饲料与投喂：饵料配方、投喂量与停喂水温一表看懂
 - 2026-12-03 `yangzhi-midu` 海参养殖密度多少合适？池塘、底播、吊笼放养标准一表看懂
 - 2026-12-04 `yangzhi-dihai-fangzhi` 海参养殖敌害生物有哪些？海星、蟹类、鱼虾与浒苔防除一表看懂
+- 2026-12-05 `yangzhi-miaozhong-toufang` 海参苗种怎么选？选苗标准、投苗时机与"四不放"一表看懂
 
 **写作口径**：食品科普，不宣传功效；关键数据标注来源与日期；事实/分析/建议分开表述；参考 `content/yangzhi-zhouqi.md` 的格式。
 
