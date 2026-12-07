@@ -160,6 +160,7 @@ python3 publish.py content/你的文章-slug.md
 - 2026-12-05 `yangzhi-miaozhong-toufang` 海参苗种怎么选？选苗标准、投苗时机与"四不放"一表看懂
 - 2026-12-06 `yangzhi-yuedong-guanli` 海参养殖冬季怎么管？封冰前、封冰期、化冰期三阶段要点一表看懂
 - 2026-12-07 `yangzhi-xiamian-guanli` 海参养殖夏眠期怎么管？水温、遮阴、换水三要点一表看懂
+- 2026-12-08 `yangzhi-chunqiu-guanli` 海参养殖春秋季怎么管？促摄食、稳水温、控换水三要点一表看懂
 
 **写作口径**：食品科普，不宣传功效；关键数据标注来源与日期；事实/分析/建议分开表述；参考 `content/yangzhi-zhouqi.md` 的格式。
 
