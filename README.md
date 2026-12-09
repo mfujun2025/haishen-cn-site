@@ -162,6 +162,7 @@ python3 publish.py content/你的文章-slug.md
 - 2026-12-07 `yangzhi-xiamian-guanli` 海参养殖夏眠期怎么管？水温、遮阴、换水三要点一表看懂
 - 2026-12-08 `yangzhi-chunqiu-guanli` 海参养殖春秋季怎么管？促摄食、稳水温、控换水三要点一表看懂
 - 2026-12-09 `yangzhi-qingtang` 海参池塘清塘怎么做？晒池消毒步骤与敌敌畏禁用红线一表看懂
+- 2026-12-10 `yangzhi-dizhi-gailiang` 海参养殖底质改良怎么做？7天改底周期、材料分类与三个误区一表看懂
 
 **写作口径**：食品科普，不宣传功效；关键数据标注来源与日期；事实/分析/建议分开表述；参考 `content/yangzhi-zhouqi.md` 的格式。
 
